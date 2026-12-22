@@ -15,10 +15,12 @@ import importer from './views/importer.js';
 import ops from './views/ops.js';
 import logger from './views/logger.js';
 import mechanics from './views/mechanics.js';
+import messages from './views/messages.js';
 
 const ROUTES = [
   { path: 'dashboard', label: 'Dashboard', ico: '◧', view: dashboard, section: 'Overview' },
   { path: 'players', label: 'Players', ico: '☰', view: players },
+  { path: 'messages', label: 'Messages', ico: '✉', view: messages },
   { path: 'pitching', label: 'Pitching Lab', ico: '◎', view: pitching, section: 'Development' },
   { path: 'hitting', label: 'Hitting Lab', ico: '⟋', view: hitting },
   { path: 'video', label: 'Video Room', ico: '▶', view: video },

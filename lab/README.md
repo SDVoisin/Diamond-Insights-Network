@@ -16,12 +16,18 @@ lab/
   js/config.js          tunable thresholds, DI Stuff weights, camera kit
   js/charts.js          Plotly chart builders
   js/pads.js            tap pads (strike zone, spray field) for hand logging
-  js/views/*.js         Dashboard, Players, Pitching Lab, Hitting Lab, Video Room, Mechanics Room, Session Logger, Import, Ops
+  js/messenger/         messaging prototype: safeguard rules (policy.js) + local backend (local.js)
+  js/views/*.js         Dashboard, Players, Messages, Pitching Lab, Hitting Lab, Video Room, Mechanics Room, Session Logger, Import, Ops
   vendor/               Plotly 2.35.2 (bundled so the lab works with no internet at the field)
   sample/               10 weeks of demo data (regenerate: python3 tools/make_sample_data.py)
 tools/
   video_ingest.py       SD-card offload, proxies, per-pitch clip cutting, multi-angle composites
   make_sample_data.py   demo data generator
+  test_messenger_policy.mjs  checks for the messaging safeguards
+supabase/
+  messenger.sql         database schema for the online messenger (Rule of Two enforced by row-level security)
+  test_messenger.sql    23 safeguard scenarios to run against Postgres
+docs/messenger-research.md  research, build-vs-buy, architecture and plan for messaging
 ```
 
 ## Quick start
@@ -79,6 +85,9 @@ Roster with bios, positions, grad year, programs; per-player development goals (
 Attach every angle from a session (3 × Mevo Start, Mevo Core 4K, 2 camcorders), sync each camera once, then click any pitch or swing and every angle cues to that rep. Frame-step, ¼×/½× playback, tags (best rep, teaching clip, mechanical flaw, recruiting reel…) and notes per rep. **Export cut list** feeds the ingest tool to cut one clip per rep per angle.
 
 Chrome/Edge remember the file locations between visits (press **Reconnect files**); in other browsers re-select the files and they re-match by name.
+
+### Messages (prototype)
+Coaches, parents and players message each other: announcements, groups and direct messages, read receipts, quiet hours, and sharing a player page or session from the lab. Rule of Two safeguards are built in: messaging a player under 18 adds their parent or guardian automatically. Players under 18 can't start conversations, parents can't message other families, and nothing is erased. Load the demo people, then open a second tab as a parent to see messages arrive live. It's stored on this computer for now; `supabase/messenger.sql` is the online version. See `docs/messenger-research.md`.
 
 ## Supported files
 
